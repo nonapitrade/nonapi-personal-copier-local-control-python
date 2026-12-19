@@ -48,6 +48,22 @@ TIMEOUT_SECONDS = 5
 #       "positions": [{"symbol": "MESZ6", "volume": 1, "side": "sell"}]
 #     },
 #     {
+#       "account": "DX123456",
+#       "platform": "DxTrade",
+#       "balance": 10000,
+#       "status": "connected",
+#       "positions": [{"positionId": "DX987654", "symbol": "EURUSD",
+#                      "volume": 0.1, "side": "buy", "stopLoss": 1.05, "takeProfit": 1.1}]
+#     },
+#     {
+#       "account": "123456",
+#       "platform": "MatchTrader",
+#       "balance": 10000,
+#       "status": "connected",
+#       "positions": [{"positionId": "987654", "symbol": "EURUSD",
+#                      "volume": 0.1, "side": "buy", "stopLoss": 1.05, "takeProfit": 1.1}]
+#     },
+#     {
 #       "account": "6121079",
 #       "platform": "cTrader",
 #       "balance": null,
@@ -59,6 +75,7 @@ TIMEOUT_SECONDS = 5
 # Disconnected accounts have status=not_connected and omit positions entirely.
 # Connected accounts without open positions return positions=[].
 # Tradovate positions omit positionId, stopLoss, and takeProfit.
+# DxTrade and MatchTrader include positionId, stopLoss, and takeProfit, like MT5.
 # Volume is in lots, or contracts for Tradovate.
 
 

@@ -19,7 +19,8 @@ TIMEOUT_SECONDS = 5
 # Leave at least 250 ms between queries, including queries from other scripts.
 # Excess requests return HTTP 429; wait before retrying.
 ACCOUNT = "60072671"  # The account name/login ID, as shown by query_all_accounts.
-PLATFORM = "MT5"  # Required: MT4, MT5, cTrader, TradeLocker, or Tradovate.
+# Required: cTrader, DxTrade, MatchTrader, MT4, MT5, TradeLocker, or Tradovate.
+PLATFORM = "MT5"
 
 # POST http://127.0.0.1:52895/query_one_account_positions
 # Content-Type: application/json
