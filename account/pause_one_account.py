@@ -10,7 +10,8 @@ from _account_actions import run_action
 SERVER_ADDRESS = "http://127.0.0.1"
 PORT = 52895
 ACCOUNT = "60072671"
-PLATFORM = None  # Optional: "MT4", "MT5", "cTrader", "TradeLocker", or "Tradovate".
+# Optional: "cTrader", "DxTrade", "MatchTrader", "MT4", "MT5", "TradeLocker", or "Tradovate".
+PLATFORM = None
 TIMEOUT_SECONDS = 5
 POLL_ATTEMPTS = 5
 

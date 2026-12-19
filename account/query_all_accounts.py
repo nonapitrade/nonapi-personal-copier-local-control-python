@@ -46,6 +46,18 @@ TIMEOUT_SECONDS = 5
 #       "platform": "Tradovate",
 #       "connection_status": "Connected",
 #       "operation_status": "On"
+#     },
+#     {
+#       "account": "DX123456",
+#       "platform": "DxTrade",
+#       "connection_status": "Connected",
+#       "operation_status": "On"
+#     },
+#     {
+#       "account": "123456",
+#       "platform": "MatchTrader",
+#       "connection_status": "Connected",
+#       "operation_status": "On"
 #     }
 #   ]
 # }

@@ -25,6 +25,12 @@ POLL_ATTEMPTS = 5
 # trade_account and platform select the existing account. Add the login settings
 # to change to ACCOUNT. Omitted settings keep their current values.
 # Field names match add_one_account.py, including server_name for cTrader.
+# For DxTrade and MatchTrader, login_username and login_url can also be edited;
+# login_url must contain the broker's HTTPS Login Url, as in the account UI.
+# Example: {"trade_account": "123456", "platform": "MatchTrader",
+#           "login_url": "https://matchtrader.example.com"}
+# Use "DxTrade" for a DxTrade account. Do not send server_name or demo_or_live
+# for either platform.
 # Saving the edit pauses the account, as in the UI.
 # The helper polls POST /query_one_account for Paused. Use start_one_account.py
 # with the same account and platform when you are ready to reconnect.

@@ -19,7 +19,8 @@ TIMEOUT_SECONDS = 5
 # Leave at least 250 ms between queries, including queries from other scripts.
 # Excess requests return HTTP 429; wait before retrying.
 ACCOUNT = "60072671"  # Account names must be strings, including numeric names.
-PLATFORM = None  # Optional: "MT4", "MT5", "cTrader", "TradeLocker", or "Tradovate".
+# Optional: "cTrader", "DxTrade", "MatchTrader", "MT4", "MT5", "TradeLocker", or "Tradovate".
+PLATFORM = None
 
 # Request example 1: account only (all platforms with this account name).
 # POST http://127.0.0.1:52895/query_one_account
