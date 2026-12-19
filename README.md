@@ -4,7 +4,8 @@ https://nonapicopier.com
 
 Nonapi copier runs independently without requiring trading platform installations or EAs.
 It uses trading platform emulation rather than official trading APIs and supports
-cTrader, MetaTrader 4, MetaTrader 5, TradeLocker, and Tradovate in one application.
+cTrader, DxTrade, MatchTrader, MetaTrader 4, MetaTrader 5, TradeLocker, and
+Tradovate in one application.
 
 User guide: https://nonapicopier.com/personal-copier-docs
 
@@ -37,16 +38,46 @@ The script sends `POST /add_one_account`. Every platform requires the strings
 `trade_account`, `platform`, and `login_password`. `trade_account` is the
 **Trade Account** shown in the UI. The remaining field names follow the UI labels,
 with underscores between words. Use `server_name` for the broker/server value,
-including cTrader's **Broker Name**.
+including cTrader's **Broker Name**. For DxTrade and MatchTrader, use `login_url`
+for the **Login Url** shown in the account settings, such as
+`https://dxtrade.example.com` or `https://matchtrader.example.com`. Use your
+broker's actual HTTPS login URL, not the shortened server name displayed in
+the account list.
 
 | Platform | Additional required fields | Optional fields |
 |---|---|---|
-| MT4, MT5 | `server_name` | — |
 | cTrader | `login_username`, `server_name` | — |
+| DxTrade | `login_username`, `login_url` (HTTPS login URL) | — |
+| MatchTrader | `login_username`, `login_url` (HTTPS login URL) | — |
+| MT4, MT5 | `server_name` | — |
 | TradeLocker | `login_username`, `server_name` | `demo_or_live` |
 | Tradovate | `login_username`, `symbol_names_to_trade` (comma-separated contracts) | `demo_or_live` |
 
-`demo_or_live` accepts `Demo` or `Live` and defaults to `Demo`. On success
+For example, replace `ACCOUNT` with one of these dictionaries and fill in your
+actual account ID, username, password, and broker login URL:
+
+```python
+# DxTrade
+ACCOUNT = {
+    "platform": "DxTrade",
+    "trade_account": "DX123456",
+    "login_username": "example-username",
+    "login_password": "example-password",
+    "login_url": "https://dxtrade.example.com",
+}
+
+# MatchTrader
+ACCOUNT = {
+    "platform": "MatchTrader",
+    "trade_account": "123456",
+    "login_username": "example@example.com",
+    "login_password": "example-password",
+    "login_url": "https://matchtrader.example.com",
+}
+```
+
+`demo_or_live` applies only to TradeLocker and Tradovate. It accepts `Demo` or
+`Live` and defaults to `Demo`. On success
 the copier returns `{"success":true,"message":"processed"}` and starts connecting.
 The script polls the account list and prints the matching account, including
 `connection_status`. An existing account with the same name and platform
@@ -71,7 +102,8 @@ this updates the MT5 password.
 
 `trade_account` and `platform` select the account being edited. You can edit
 `login_password` on every platform and the platform-specific fields listed
-under **Add one account**, using the same field names, including `server_name`.
+under **Add one account**, using the same field names: `login_url` for DxTrade
+and MatchTrader, or `server_name` for cTrader, MT4, MT5, and TradeLocker.
 The account's identity stays fixed when the settings are saved.
 Omit fields to keep their current values. An empty
 edit or invalid setting returns HTTP 400, a missing account returns HTTP 404,
@@ -127,7 +159,8 @@ This sends `GET http://127.0.0.1:52895/query_all_accounts` and prints the JSON r
 
 Deleted accounts are excluded. Paused and disconnected accounts are included.
 An empty list is returned when there are no accounts. Account names are strings.
-Platform names are `MT4`, `MT5`, `cTrader`, `TradeLocker`, or `Tradovate`.
+Platform names are `cTrader`, `DxTrade`, `MatchTrader`, `MT4`, `MT5`, `TradeLocker`,
+or `Tradovate`. Use these names in account, copy, and trading requests.
 Connection status is `null` for not connected, or one of:
 `Initial Connecting`, `Reconnecting`, `Connected`, or `Failed To Connect`.
 Operation status is `On` or `Paused`. Unavailable status values are JSON `null`.
@@ -206,6 +239,9 @@ full status response. Inspect `connection_status` separately: `On` does not mean
 Set `COPY` in `copy/add_one_copy.py` to a unique name and the account and
 platform of each side. Both accounts must already exist. **The new copy is On
 as soon as it is added.**
+
+DxTrade and MatchTrader can be selected as either `leader_platform` or
+`follower_platform`, using the same fields as the other platforms.
 
 ```sh
 python copy/add_one_copy.py
@@ -342,6 +378,7 @@ Disconnected accounts have `"status":"not_connected"` and no `positions` field.
 Connected accounts have `"status":"connected"` and a `positions` array, empty
 when there are no open positions. Each non-Tradovate position includes
 `positionId`, `symbol`, `volume`, `side` (`buy`/`sell`), `stopLoss`, and `takeProfit`.
+DxTrade and MatchTrader use this same non-Tradovate position format.
 Tradovate positions contain only `symbol`, `volume`, and `side`.
 Volume is in lots, or contracts for Tradovate.
 The script includes a full response example.
@@ -409,6 +446,7 @@ It POSTs `/order_modify`, for example:
 {"account":"60072671","platform":"MT5","positionId":"123456789","takeProfit":1.1}
 ```
 
+cTrader, DxTrade, MatchTrader, MT4, MT5, and TradeLocker are supported;
 Tradovate is not supported. Identify the position with `positionId`; no symbol
 field is needed. Both SL and TP may be supplied, but at least one is required.
 Omitting one of the fields leaves it unchanged. Supplied values must be
